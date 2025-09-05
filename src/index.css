@@ -4,3 +4,9 @@
 @theme {
   --font-display: "Jost", sans-serif; 
 }
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
