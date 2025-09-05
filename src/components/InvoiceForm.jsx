@@ -160,7 +160,7 @@ export default function InvoiceForm({ onSave, onUpdate, selected }) {
                     <button
                       type="button"
                       onClick={() => removeItem(i)}
-                      className="text-red-500 hover:text-red-700 font-bold"
+                      className="text-red-500 hover:text-red-700 font-bold cursor-pointer"
                     >
                       ✖
                     </button>
