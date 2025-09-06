@@ -100,22 +100,26 @@ export default function InvoicePreview({ invoice, customer }) {
         </div>
       </div>
 
-      {/* Export PDF Button */}
-      {!isDummy && (
-        <div className="mt-6 flex justify-end">
-          <button
-            onClick={() =>
-              exportPDF(
-                `invoice-preview-${currentInvoice.id}`,
-                `${currentInvoice.invoiceNo}.pdf`
-              )
-            }
-            className="no-print bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg shadow transition flex items-center gap-2"
-          >
-            <span>Export PDF</span>
-          </button>
-        </div>
-      )}
+      {/* Export PDF Button - Always Visible */}
+      <div className="mt-6 flex justify-end">
+        <button
+          onClick={() =>
+            !isDummy &&
+            exportPDF(
+              `invoice-preview-${currentInvoice.id}`,
+              `${currentInvoice.invoiceNo}.pdf`
+            )
+          }
+          disabled={isDummy}
+          className={`no-print px-6 py-2 rounded-lg shadow transition flex items-center gap-2 ${
+            isDummy
+              ? "bg-gray-400 text-gray-200 cursor-not-allowed"
+              : "bg-green-600 hover:bg-green-700 text-white cursor-pointer"
+          }`}
+        >
+          <span>Export PDF</span>
+        </button>
+      </div>
     </div>
   );
 }
